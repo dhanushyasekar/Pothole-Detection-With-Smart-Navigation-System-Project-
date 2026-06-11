@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Map</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <div class="card">
+    <div class="page-top-bar">
+        <h1>Route Navigation</h1>
+        <div class="top-actions">
+            <a href="{{ url_for('user.user_dashboard') }}" class="back-btn">Dashboard</a>
+            <a href="{{ url_for('user.report_pothole') }}" class="back-btn secondary-nav-btn">Report Pothole</a>
+            <a href="{{ url_for('user.my_reports') }}" class="back-btn secondary-nav-btn">My Reports</a>
+        </div>
+    </div>
+    <p>Search a route, view pothole severity on the map, and check for safer alternatives.</p>
+</div>
+
+        <div class="card route-toolbar">
+            <div class="route-toolbar-grid">
+                <input type="text" id="startLocation" placeholder="Start location">
+                <input type="text" id="endLocation" placeholder="Destination">
+                <button class="action-btn primary-btn" onclick="searchRoute()">Search Route</button>
+                <button class="action-btn neutral-btn" onclick="clearRoute()">Clear</button>
+            </div>
+        </div>
+
+        <div class="summary-row">
+            <div class="card summary-box">
+                <h3>Total Potholes</h3>
+                <p id="totalCount">0</p>
+            </div>
+            <div class="card summary-box high-summary">
+                <h3>High</h3>
+                <p id="highCount">0</p>
+            </div>
+            <div class="card summary-box medium-summary">
+                <h3>Medium</h3>
+                <p id="mediumCount">0</p>
+            </div>
+            <div class="card summary-box low-summary">
+                <h3>Low</h3>
+                <p id="lowCount">0</p>
+            </div>
+        </div>
+
+        <div id="warningBox" class="card warning-box" style="display:none;"></div>
+
+        <div class="route-action-row">
+            <button id="saferRouteBtn" class="action-btn success-btn" style="display:none;" onclick="showSaferRoute()">
+                Highlight Safer Route
+            </button>
+        </div>
+
+        <div class="card map-card-large">
+            <div id="routeMap"></div>
+        </div>
+
+        <div class="severity-legend-grid">
+    <div class="card legend-card legend-normal">
+        <h3>Normal Route</h3>
+        <div class="legend-dot blue-dot"></div>
+    </div>
+
+    <div class="card legend-card legend-low">
+        <h3>Low Severity Route</h3>
+        <div class="legend-dot green-dot"></div>
+    </div>
+
+    <div class="card legend-card legend-medium">
+        <h3>Medium Severity Route</h3>
+        <div class="legend-dot yellow-dot"></div>
+    </div>
+
+    <div class="card legend-card legend-high">
+        <h3>High Severity Route</h3>
+        <div class="legend-dot red-dot"></div>
+    </div>
+</div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='js/map.js') }}"></script>
+</body>
+</html>

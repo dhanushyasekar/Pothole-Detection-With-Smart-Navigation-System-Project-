@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Road Pothole Reporting System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="main-title">
+            <h1>Smart Road Pothole Reporting System</h1>
+            <p>Report potholes using GPS, camera, date, time and location tracking</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-box">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="login-container">
+            <div class="login-card user-card">
+                <h2>User Login</h2>
+                <form action="{{ url_for('auth.user_login') }}" method="POST">
+                    <input type="email" name="email" placeholder="Enter Email" required>
+                    <div class="password-box">
+                        <input type="password" name="password" placeholder="Enter Password" required>
+                        <span class="toggle-password">👁</span>
+                    </div>
+                    <button type="submit">Login</button>
+                </form>
+                <div class="card-links">
+                    <button class="link-btn" onclick="openModal('registerModal')">Register</button>
+                    <button class="link-btn" onclick="openModal('forgotModal')">Forgot Password</button>
+                </div>
+            </div>
+
+            <div class="login-card admin-card">
+                <h2>Admin Login</h2>
+                <form action="{{ url_for('auth.admin_login') }}" method="POST">
+                    <input type="email" name="email" placeholder="Enter Email" required>
+                    <div class="password-box">
+                        <input type="password" name="password" placeholder="Enter Password" required>
+                        <span class="toggle-password">👁</span>
+                    </div>
+                    <button type="submit">Login</button>
+                </form>
+                <div class="card-links">
+                    <button class="link-btn" onclick="openModal('forgotModal')">Forgot Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>User Register</h2>
+            <form action="{{ url_for('auth.register') }}" method="POST">
+                <input type="text" name="full_name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <div class="password-box">
+                    <input type="password" name="password" placeholder="Password" required>
+                    <span class="toggle-password">👁</span>
+                </div>
+                <button type="submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="forgotModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('forgotModal')">&times;</span>
+            <h2>Reset Password</h2>
+            <form action="{{ url_for('auth.forgot_password') }}" method="POST">
+                <input type="email" name="email" placeholder="Enter Email" required>
+                <div class="password-box">
+                    <input type="password" name="new_password" placeholder="New Password" required>
+                    <span class="toggle-password">👁</span>
+                </div>
+                <select name="role" required>
+                    <option value="">Select Role</option>
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                    <option value="super_admin">Super Admin</option>
+                </select>
+                <button type="submit">Reset Password</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

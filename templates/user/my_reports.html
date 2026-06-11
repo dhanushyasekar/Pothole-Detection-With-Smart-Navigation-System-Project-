@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Reports</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <div class="card">
+            <div class="page-top-bar">
+                <h1>My Reports</h1>
+                <div class="top-actions">
+                    <a href="{{ url_for('user.user_dashboard') }}" class="back-btn">Dashboard</a>
+                    <a href="{{ url_for('user.report_pothole') }}" class="back-btn secondary-nav-btn">Report Pothole</a>
+                </div>
+            </div>
+            <p>View all pothole reports submitted by you.</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="card flash-card">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="card reports-table-card">
+            {% if reports %}
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Location</th>
+                                <th>Severity</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for report in reports %}
+                            <tr>
+                                <td>
+                                    <img src="{{ url_for('static', filename=report.image_path) }}" alt="Pothole" class="report-thumb">
+                                </td>
+                                <td>{{ report.location_text }}</td>
+                                <td>
+                                    <span class="badge severity-{{ report.severity }}">{{ report.severity.title() }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge status-{{ report.status }}">{{ report.status.title() }}</span>
+                                </td>
+                                <td>{{ report.reported_date }}</td>
+                                <td>{{ report.reported_time }}</td>
+                                <td>{{ report.description if report.description else '-' }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p>No reports submitted yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

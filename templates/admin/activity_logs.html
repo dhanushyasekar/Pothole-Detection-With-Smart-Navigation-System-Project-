@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Logs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <h2>Dashboard</h2>
+            <a href="{{ url_for('admin.admin_dashboard') }}">Overview</a>
+            <a href="{{ url_for('admin.admin_reports') }}">Reports</a>
+            <a href="{{ url_for('admin.admin_users') }}">Users</a>
+            <a href="{{ url_for('admin.activity_logs') }}">Activity Logs</a>
+            {% if role == 'super_admin' %}
+            <a href="{{ url_for('admin.manage_admins') }}">Manage Admins</a>
+            {% endif %}
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Activity Logs</h1>
+                <div class="header-role">{{ role.replace('_', ' ').title() }}</div>
+            </header>
+
+            <section class="table-card">
+                {% if logs %}
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Action</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in logs %}
+                            <tr>
+                                <td>{{ log.full_name if log.full_name else 'Unknown User' }}</td>
+                                <td>{{ log.email if log.email else '-' }}</td>
+                                <td>{{ log.role.replace('_', ' ').title() if log.role else '-' }}</td>
+                                <td>{{ log.action }}</td>
+                                <td>{{ log.action_time }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-box">
+                    <p>No activity logs found.</p>
+                </div>
+                {% endif %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>

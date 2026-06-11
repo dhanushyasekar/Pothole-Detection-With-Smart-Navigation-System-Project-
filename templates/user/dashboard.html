@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+
+        <div class="welcome-card card">
+            <div class="welcome-top">
+                <div>
+                    <h1>Welcome, {{ name }}</h1>
+                    <p>Manage your pothole reports and route safety here.</p>
+                </div>
+                <div class="logout-box">
+                    <a href="{{ url_for('auth.logout') }}" class="logout-btn">Logout</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-dashboard-grid">
+            <a href="{{ url_for('user.report_pothole') }}" class="card action-card">Report Pothole</a>
+
+            <a href="{{ url_for('user.my_reports') }}" class="card action-card">My Reports</a>
+
+            <div class="card info-card">
+                <h3>Total Reports</h3>
+                <p>{{ total_reports }}</p>
+            </div>
+
+            <div class="card recent-card">
+                <div class="section-header">
+                    <h3>Recent Reports</h3>
+                    <a href="{{ url_for('user.my_reports') }}" class="mini-link-btn">View All</a>
+                </div>
+
+                {% if recent_reports %}
+                    <div class="recent-report-list">
+                        {% for report in recent_reports %}
+                        <div class="recent-report-item">
+                            <div class="recent-thumb-wrap">
+                                <img src="{{ url_for('static', filename=report.image_path) }}" alt="Report Image" class="recent-thumb">
+                            </div>
+                            <div class="recent-content">
+                                <strong>{{ report.location_text or 'Unknown Location' }}</strong>
+                                <div class="recent-meta">
+                                    <span class="badge severity-{{ report.severity }}">{{ report.severity.title() }}</span>
+                                    <span class="badge status-{{ report.status }}">{{ report.status.title() }}</span>
+                                </div>
+                                <small>{{ report.reported_date }} | {{ report.reported_time }}</small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p>No recent reports available.</p>
+                {% endif %}
+            </div>
+
+            <a href="{{ url_for('user.route_map') }}" class="card map-card">
+                <h3>Map Preview</h3>
+                <p>Search routes and view pothole severity with safer alternatives.</p>
+                <div class="map-preview-badges">
+                    <span class="preview-dot blue-dot-sm"></span> Normal
+                    <span class="preview-dot green-dot-sm"></span> Low
+                    <span class="preview-dot yellow-dot-sm"></span> Medium
+                    <span class="preview-dot red-dot-sm"></span> High
+                </div>
+            </a>
+        </div>
+
+        <div class="severity-grid">
+            <div class="card severity-card high-card">
+                <h3>High Severity</h3>
+                <p>{{ high_count }}</p>
+            </div>
+
+            <div class="card severity-card medium-card">
+                <h3>Medium Severity</h3>
+                <p>{{ medium_count }}</p>
+            </div>
+
+            <div class="card severity-card low-card">
+                <h3>Low Severity</h3>
+                <p>{{ low_count }}</p>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

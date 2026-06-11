@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Pothole</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <div class="card">
+            <div class="page-top-bar">
+                <h1>Report Pothole</h1>
+                <div class="top-actions">
+                    <a href="{{ url_for('user.user_dashboard') }}" class="back-btn">Dashboard</a>
+                    <a href="{{ url_for('user.my_reports') }}" class="back-btn secondary-nav-btn">My Reports</a>
+                </div>
+            </div>
+            <p>Upload pothole image, capture GPS, select severity, and submit the report.</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="card flash-card">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <div class="card report-form-card">
+            <form action="{{ url_for('user.report_pothole') }}" method="POST" enctype="multipart/form-data" id="reportForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Upload Image</label>
+                        <input type="file" name="image" id="imageInput" accept=".png,.jpg,.jpeg,.webp" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Severity</label>
+                        <select name="severity" required>
+                            <option value="">Select Severity</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Latitude</label>
+                        <input type="text" name="latitude" id="latitude" placeholder="Latitude">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Longitude</label>
+                        <input type="text" name="longitude" id="longitude" placeholder="Longitude">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Location Name</label>
+                        <input type="text" name="location_text" id="location_text" placeholder="Enter or auto-fill location" required>
+                        <small id="gpsStatusText" class="helper-text">Click "Capture GPS" to auto-fill latitude, longitude, and nearby location</small>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea name="description" rows="4" placeholder="Describe the pothole"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="action-btn secondary-btn" onclick="captureLocation()">Capture GPS</button>
+                    <button type="submit" class="action-btn primary-btn">Submit Report</button>
+                    <a href="{{ url_for('user.route_map') }}" class="action-btn neutral-btn">Route Map</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="card preview-card">
+            <h3>Image Preview</h3>
+            <div class="image-preview-wrapper">
+                <img id="imagePreview" src="" alt="Preview will appear here">
+                <p id="previewText">No image selected.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/user.js') }}"></script>
+</body>
+</html>

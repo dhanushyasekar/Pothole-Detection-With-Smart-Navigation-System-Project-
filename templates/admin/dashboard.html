@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <h2>Dashboard</h2>
+            <a href="{{ url_for('admin.admin_dashboard') }}">Overview</a>
+            <a href="{{ url_for('admin.admin_reports') }}">Reports</a>
+            <a href="{{ url_for('admin.admin_users') }}">Users</a>
+            <a href="{{ url_for('admin.activity_logs') }}">Activity Logs</a>
+            {% if role == 'super_admin' %}
+            <a href="{{ url_for('admin.manage_admins') }}">Manage Admins</a>
+            {% endif %}
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Welcome, {{ name }}</h1>
+                <div class="header-role">{{ role.replace('_', ' ').title() }}</div>
+            </header>
+
+            <section class="stats-grid">
+                <a href="{{ url_for('admin.admin_users') }}" class="stat-card stat-link-card">
+                    Total Users<br>
+                    <strong>{{ total_users }}</strong>
+                </a>
+                <a href="{{ url_for('admin.admin_reports') }}" class="stat-card stat-link-card">
+                    Total Reports<br>
+                    <strong>{{ total_reports }}</strong>
+                </a>
+                <a href="{{ url_for('admin.admin_reports') }}" class="stat-card stat-link-card">
+                    Pending Reports<br>
+                    <strong>{{ pending_reports }}</strong>
+                </a>
+                <a href="{{ url_for('admin.admin_reports') }}" class="stat-card stat-link-card">
+                    High Severity Reports<br>
+                    <strong>{{ high_reports }}</strong>
+                </a>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

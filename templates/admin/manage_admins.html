@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Admins</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+    <h2>Dashboard</h2>
+    <a href="{{ url_for('admin.admin_dashboard') }}">Overview</a>
+    <a href="{{ url_for('admin.admin_reports') }}">Reports</a>
+    <a href="{{ url_for('admin.admin_users') }}">Users</a>
+    <a href="{{ url_for('admin.activity_logs') }}">Activity Logs</a>
+    <a href="{{ url_for('admin.manage_admins') }}">Manage Admins</a>
+    <a href="{{ url_for('auth.logout') }}">Logout</a>
+</aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Manage Admins</h1>
+                <div class="header-role">{{ role.replace('_', ' ').title() }}</div>
+            </header>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="admin-flash-box">
+                        {% for message in messages %}
+                            <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <section class="admin-form-card">
+                <h2>Create New Admin</h2>
+                <form action="{{ url_for('admin.create_admin') }}" method="POST" class="admin-create-form">
+                    <div class="admin-form-grid">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" name="full_name" placeholder="Enter full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" placeholder="Enter email" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Password</label>
+                            <input type="password" name="password" placeholder="Enter password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="update-btn create-admin-btn">Create Admin</button>
+                </form>
+            </section>
+
+            <section class="table-card">
+                <h2>Admin Accounts</h2>
+
+                {% if admins %}
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for admin in admins %}
+                            <tr>
+                                <td>{{ admin.full_name }}</td>
+                                <td>{{ admin.email }}</td>
+                                <td>{{ admin.role.replace('_', ' ').title() }}</td>
+                                <td>
+                                    <span class="badge status-{{ admin.account_status }}">
+                                        {{ admin.account_status.title() }}
+                                    </span>
+                                </td>
+                                <td>{{ admin.created_at }}</td>
+                                <td>
+                                    {% if admin.role == 'admin' %}
+                                    <form action="{{ url_for('admin.toggle_admin_status', admin_id=admin.id) }}" method="POST">
+                                        {% if admin.account_status == 'active' %}
+                                        <button type="submit" class="danger-btn">Disable</button>
+                                        {% else %}
+                                        <button type="submit" class="success-toggle-btn">Enable</button>
+                                        {% endif %}
+                                    </form>
+                                    {% else %}
+                                    <span class="super-admin-label">Protected</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-box">
+                    <p>No admin accounts found.</p>
+                </div>
+                {% endif %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>
